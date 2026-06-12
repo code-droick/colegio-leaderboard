@@ -9,10 +9,10 @@
 // ==========================================
 
 const TIENDAS = {
-    juan: { nombre: 'JUAN', colorClass: 'color-juan', logo: 'img/juan.png', frase: 'El águila' },
-    mateo: { nombre: 'MATEO', colorClass: 'color-mateo', logo: 'img/mateo.png', frase: 'El ángel' },
-    marcos: { nombre: 'MARCOS', colorClass: 'color-marcos', logo: 'img/marcos.png', frase: 'El león' },
-    lucas: { nombre: 'LUCAS', colorClass: 'color-lucas', logo: 'img/lucas.png', frase: 'El toro' }
+    juan: { nombre: 'JUAN', colorClass: 'color-juan', logo: 'img/Juan.png', frase: 'El águila' },
+    mateo: { nombre: 'MATEO', colorClass: 'color-mateo', logo: 'img/Mateo.png', frase: 'El ángel' },
+    marcos: { nombre: 'MARCOS', colorClass: 'color-marcos', logo: 'img/Marcos.png', frase: 'El león' },
+    lucas: { nombre: 'LUCAS', colorClass: 'color-lucas', logo: 'img/Lucas.png', frase: 'El toro' }
 };
 
 // ==========================================
