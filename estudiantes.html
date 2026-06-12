@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudiantes - Evangelistas</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos específicos para estudiantes */
+        .buscador {
+            width: 100%;
+            padding: 1rem;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,255,255,0.1);
+            background: var(--bg-card);
+            color: var(--texto-principal);
+            font-family: var(--font-family);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .buscador:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        .filtros {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn-filtro {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: transparent;
+            color: var(--texto-secundario);
+            cursor: pointer;
+            font-family: var(--font-family);
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .btn-filtro:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--texto-principal);
+        }
+        
+        .btn-filtro.active { background: var(--bg-card); color: var(--texto-principal); border-color: var(--texto-principal); }
+        .btn-filtro.active.todo { border-color: white; }
+        .btn-filtro.active.juan { border-color: var(--color-juan); color: var(--color-juan); }
+        .btn-filtro.active.mateo { border-color: var(--color-mateo); color: var(--color-mateo); }
+        .btn-filtro.active.marcos { border-color: var(--color-marcos); color: var(--color-marcos); }
+        .btn-filtro.active.lucas { border-color: var(--color-lucas); color: var(--color-lucas); }
+        
+        .tarjeta-estudiante {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.2s ease;
+        }
+        
+        .tarjeta-estudiante:hover {
+            transform: translateX(5px);
+            border-left: 3px solid var(--accent);
+        }
+        
+        .avatar-estudiante {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .info-estudiante {
+            flex: 1;
+        }
+        
+        .nombre-estudiante {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .salon-estudiante {
+            font-size: 0.8rem;
+            color: var(--texto-secundario);
+        }
+        
+        .badge-tienda {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            text-transform: uppercase;
+        }
+        
+        .grupo-salon {
+            margin-bottom: 2rem;
+        }
+        
+        .titulo-grupo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .contador {
+            font-size: 0.875rem;
+            background: var(--bg-card);
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            color: var(--texto-secundario);
+        }
+        
+        .lista-estudiantes {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        /* Agrupación por tienda */
+        .grupo-tienda {
+            margin-bottom: 3rem;
+        }
+        
+        .titulo-tienda {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .totales {
+            font-size: 0.875rem;
+            color: var(--texto-secundario);
+            font-weight: 400;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Directorio de <span>Estudiantes</span></h1>
+        <p>Lista completa por Tienda y Salón</p>
+    </header>
+
+    <main>
+        <a href="index.html" class="btn btn-volver">&larr; Volver a Tabla</a>
+        
+        <!-- Buscador -->
+        <input type="text" id="buscador" class="buscador" placeholder="🔍 Buscar estudiante por nombre..." oninput="buscar()">
+        
+        <!-- Filtros por Tienda -->
+        <div class="filtros">
+            <button class="btn-filtro active todo" onclick="filtrarTienda('todos')">Todos</button>
+            <button class="btn-filtro juan" onclick="filtrarTienda('juan')">Juan</button>
+            <button class="btn-filtro mateo" onclick="filtrarTienda('mateo')">Mateo</button>
+            <button class="btn-filtro marcos" onclick="filtrarTienda('marcos')">Marcos</button>
+            <button class="btn-filtro lucas" onclick="filtrarTienda('lucas')">Lucas</button>
+        </div>
+        
+        <!-- Contenedor de estudiantes -->
+        <div id="contenedor-estudiantes"></div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        let filtroTiendaActual = 'todos';
+        
+        function filtrarTienda(tiendaId) {
+            filtroTiendaActual = tiendaId;
+            
+            // Actualizar botones
+            document.querySelectorAll('.btn-filtro').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.classList.contains(tiendaId)) btn.classList.add('active');
+            });
+            
+            renderizarEstudiantes();
+        }
+        
+        function buscar() {
+            renderizarEstudiantes();
+        }
+        
+        function renderizarEstudiantes() {
+            const contenedor = document.getElementById('contenedor-estudiantes');
+            const textoBusqueda = document.getElementById('buscador').value.toLowerCase();
+            
+            // Filtrar estudiantes
+            let datos = ESTUDIANTES.filter(e => {
+                const coincideTienda = filtroTiendaActual === 'todos' || e.tienda === filtroTiendaActual;
+                const coincideBusqueda = e.nombre.toLowerCase().includes(textoBusqueda);
+                return coincideTienda && coincideBusqueda;
+            });
+            
+            if(datos.length === 0) {
+                contenedor.innerHTML = '<p style="text-align:center;color:var(--texto-secundario)">No se encontraron estudiantes.</p>';
+                return;
+            }
+            
+            // Agrupar por tienda
+            let html = '';
+            const tiendasOrden = filtroTiendaActual === 'todos' ? ['juan','mateo','marcos','lucas'] : [filtroTiendaActual];
+            
+            tiendasOrden.forEach(idTienda => {
+                const estudiantesTienda = datos.filter(e => e.tienda === idTienda);
+                if(estudiantesTienda.length === 0) return;
+                
+                const infoTienda = TIENDAS[idTienda];
+                const color = infoTienda.colorClass;
+                
+                // Agrupar por salón dentro de cada tienda
+                const salones = [...new Set(estudiantesTienda.map(e => e.salon))].sort();
+                
+                html += `<div class="grupo-tienda">
+                    <div class="titulo-tienda ${color}">
+                        ${infoTienda.nombre} <span class="totales">(${estudiantesTienda.length} estudiantes)</span>
+                    </div>`;
+                
+                salones.forEach(salon => {
+                    const estudiantesSalon = estudiantesTienda.filter(e => e.salon === salon);
+                    html += `<div class="grupo-salon">
+                        <div class="titulo-grupo">
+                            <span>${salon}</span>
+                            <span class="contador">${estudiantesSalon.length}</span>
+                        </div>
+                        <div class="lista-estudiantes">`;
+                    
+                    estudiantesSalon.forEach(est => {
+                        const inicial = est.nombre.charAt(0).toUpperCase();
+                        html += `<div class="tarjeta-estudiante">
+                            <div class="avatar-estudiante ${color}">${inicial}</div>
+                            <div class="info-estudiante">
+                                <div class="nombre-estudiante">${est.nombre}</div>
+                                <div class="salon-estudiante">${est.salon}</div>
+                            </div>
+                            <div class="badge-tienda ${color}" style="background:rgba(255,255,255,0.1)">${infoTienda.nombre}</div>
+                        </div>`;
+                    });
+                    
+                    html += `</div></div>`;
+                });
+                
+                html += `</div>`;
+            });
+            
+            contenedor.innerHTML = html;
+        }
+        
+        document.addEventListener('DOMContentLoaded', renderizarEstudiantes);
+    </script>
+</body>
+</html>
