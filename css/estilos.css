@@ -1,0 +1,286 @@
+/* css/estilos.css */
+
+:root {
+    /* Colores base del tema celestial */
+    --bg-oscuro: #0f172a;
+    --bg-card: #1e293b;
+    --texto-principal: #f8fafc;
+    --texto-secundario: #94a3b8;
+    --accent: #6366f1;
+    
+    /* Colores de los Evangelistas */
+    --color-juan: #22c55e;  /* Verde */
+    --color-mateo: #3b82f6; /* Azul */
+    --color-marcos: #ef4444;/* Rojo */
+    --color-lucas: #a855f7; /* Morado */
+    
+    /* Espaciado y tipografía */
+    --font-family: 'Poppins', sans-serif;
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-oscuro);
+    color: var(--texto-principal);
+    font-family: var(--font-family);
+    min-height: 100vh;
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+    background-size: 550px 550px, 350px 350px, 250px 250px;
+    background-position: 0 0, 40px 60px, 130px 270px;
+}
+
+/* Header */
+header {
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 1.5rem 1rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+}
+
+header h1 span {
+    color: var(--accent);
+}
+
+header p {
+    color: var(--texto-secundario);
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Contenedor Principal */
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* Tabla / Tarjetas */
+.tabla-posiciones {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.tarjeta-tienda {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.2s ease;
+}
+
+.tarjeta-tienda:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.info-tienda {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+    min-width: 0; /* Evita overflow */
+}
+
+.logo-tienda {
+    width: 40px;
+    height: 40px;
+    min-width: 40px; /* No se encoje */
+    object-fit: contain;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    padding: 4px;
+}
+
+.nombre-tienda {
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.subnombre-tienda {
+    font-size: 0.8rem;
+    color: var(--texto-secundario);
+    display: block;
+}
+
+.puntos-tienda {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    text-align: right;
+}
+
+/* Botones */
+.btn {
+    display: inline-block;
+    background: var(--bg-card);
+    color: var(--texto-principal);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-volver {
+    margin-bottom: 1rem;
+}
+
+/* Historial */
+.lista-historial {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.item-historial {
+    padding: 1.25rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.item-historial:last-child {
+    border-bottom: none;
+}
+
+.fecha-item {
+    font-size: 0.75rem;
+    color: var(--texto-secundario);
+    text-transform: uppercase;
+}
+
+.motivo-item {
+    font-size: 1rem;
+}
+
+.detalle-item {
+    text-align: left;
+}
+
+.puntos-item {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Colores dinámicos */
+.color-juan { color: var(--color-juan); }
+.color-mateo { color: var(--color-mateo); }
+.color-marcos { color: var(--color-marcos); }
+.color-lucas { color: var(--color-lucas); }
+
+/* Filtros (Historial) */
+.filtros {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-filtro {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: var(--texto-secundario);
+    cursor: pointer;
+    font-family: var(--font-family);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-filtro:hover {
+    background: rgba(255,255,255,0.1);
+    color: var(--texto-principal);
+}
+
+.btn-filtro.active.todo { border-color: white; color: white; background: var(--bg-card); }
+.btn-filtro.active.juan { border-color: var(--color-juan); color: var(--color-juan); background: var(--bg-card); }
+.btn-filtro.active.mateo { border-color: var(--color-mateo); color: var(--color-mateo); background: var(--bg-card); }
+.btn-filtro.active.marcos { border-color: var(--color-marcos); color: var(--color-marcos); background: var(--bg-card); }
+.btn-filtro.active.lucas { border-color: var(--color-lucas); color: var(--color-lucas); background: var(--bg-card); }
+
+/* ==========================================
+   MEDIA QUERIES (RESPONSIVE)
+   ========================================== */
+
+/* Tablet pequeña (más de 480px) */
+@media (min-width: 481px) {
+    .item-historial {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .detalle-item {
+        text-align: right;
+    }
+}
+
+/* Tablet / Celulares grandes (más de 600px) */
+@media (min-width: 600px) {
+    header h1 { font-size: 2.25rem; }
+    header p { font-size: 1rem; }
+    
+    .tarjeta-tienda {
+        padding: 1.5rem;
+    }
+    
+    .logo-tienda {
+        width: 50px;
+        height: 50px;
+        min-width: 50px;
+    }
+    
+    .nombre-tienda { font-size: 1.25rem; }
+    .subnombre-tienda { font-size: 0.875rem; }
+    .puntos-tienda { font-size: 2.5rem; }
+}
+
+/* Desktop (más de 768px) */
+@media (min-width: 768px) {
+    main {
+        padding: 3rem 2rem;
+    }
+    
+    .item-historial {
+        padding: 1.5rem;
+    }
+}
